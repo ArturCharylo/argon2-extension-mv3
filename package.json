@@ -1,0 +1,30 @@
+{
+  "name": "argon2-extension-mv3",
+  "version": "1.0.0",
+  "description": "Argon2id WASM implementation compatible with Chrome Extension Manifest V3 (No unsafe-eval)",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build:wasm": "emcc src/cpp/argon2_wrapper.cpp src/cpp/phc-winner-argon2/src/argon2.c src/cpp/phc-winner-argon2/src/core.c src/cpp/phc-winner-argon2/src/blake2/blake2b.c src/cpp/phc-winner-argon2/src/thread.c src/cpp/phc-winner-argon2/src/encoding.c src/cpp/phc-winner-argon2/src/ref.c -I src/cpp/phc-winner-argon2/include -I src/cpp/phc-winner-argon2/src -o dist/argon2_wasm.js -O3 -s WASM=1 -s -s MODULARIZE=1 -s EXPORT_NAME=\"createArgon2Module\" -s ALLOW_MEMORY_GROWTH=1 -s DYNAMIC_EXECUTION=0 -s EMBIND_AOT=1 --bind",
+    "build:ts": "tsc",
+    "build": "node -e \"require('fs').mkdirSync('dist', {recursive:true})\" && npm run build:wasm && npm run build:ts",
+    "prepublishOnly": "npm run build"
+  },
+  "keywords": [
+    "argon2",
+    "argon2id",
+    "wasm",
+    "webassembly",
+    "manifest-v3",
+    "chrome-extension",
+    "security"
+  ],
+  "author": "Artur",
+  "license": "MIT",
+  "devDependencies": {
+    "typescript": "^5.9.3"
+  }
+}
